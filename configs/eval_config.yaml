@@ -1,0 +1,54 @@
+# Agentic Evaluation Pipeline Config
+# Multi-step tool-calling orchestration with LLM-as-judge scoring
+
+evaluator:
+  model_path: "checkpoints/grpo/final"
+  base_model: "mistralai/Mistral-7B-Instruct-v0.2"
+  max_new_tokens: 512
+  temperature: 0.2
+  top_p: 0.9
+  batch_size: 8
+
+judge:
+  provider: "anthropic"           # alternatives: openai
+  model: "claude-3-5-sonnet-20241022"
+  temperature: 0.0
+  max_tokens: 1024
+  rubric_path: "data/prompts/judge_template.txt"
+  retries: 3
+  parse_strict: true
+
+agent:
+  max_steps: 5
+  tool_call_timeout_s: 30
+  allow_parallel_tools: true
+  tools:
+    - calculator
+    - retriever
+    - format_checker
+  trace_log_path: "outputs/eval/agent_traces.jsonl"
+
+regression:
+  prompt_suite_path: "data/processed/regression_prompts.jsonl"
+  baseline_model_path: "checkpoints/sft/final"
+  failure_threshold: 0.05         # 5% drop triggers regression flag
+  report_path: "outputs/eval/regression_report.json"
+
+metrics:
+  task_accuracy:
+    enabled: true
+    weight: 0.45
+  judge_score:
+    enabled: true
+    weight: 0.35
+  format_compliance:
+    enabled: true
+    weight: 0.10
+  numerical_match:
+    enabled: true
+    weight: 0.10
+
+output:
+  dashboard_html: "outputs/eval/dashboard.html"
+  metrics_json: "outputs/eval/metrics.json"
+  per_example_csv: "outputs/eval/per_example.csv"

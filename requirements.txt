@@ -1,0 +1,49 @@
+# Core deep learning
+torch==2.3.1
+transformers==4.43.3
+accelerate==0.33.0
+datasets==2.20.0
+tokenizers==0.19.1
+
+# QLoRA / PEFT / Quantization (CUDA only)
+peft==0.12.0
+bitsandbytes==0.43.3
+
+# RLHF / GRPO
+trl==0.9.6
+
+# Evaluation
+scikit-learn==1.5.1
+numpy==1.26.4
+pandas==2.2.2
+
+# Logging / experiment tracking
+wandb==0.17.5
+tensorboard==2.17.0
+
+# LLM-as-judge backend (OpenAI-compatible client for judge model)
+openai==1.40.1
+anthropic==0.32.0
+
+# Agentic eval utilities
+pydantic==2.8.2
+jsonschema==4.23.0
+tenacity==9.0.0
+
+# Config management
+pyyaml==6.0.2
+omegaconf==2.3.0
+
+# Utilities
+tqdm==4.66.4
+rich==13.7.1
+python-dotenv==1.0.1
+
+# Testing
+pytest==8.3.2
+pytest-cov==5.0.0
+
+# Notebook support
+jupyter==1.0.0
+matplotlib==3.9.1
+seaborn==0.13.2

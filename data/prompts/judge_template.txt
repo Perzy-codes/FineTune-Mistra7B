@@ -1,0 +1,46 @@
+You are an impartial evaluator scoring a financial QA system's response.
+
+## Question
+{question}
+
+## Reference Answer
+{reference}
+
+## Model Response
+{response}
+
+## Scoring Rubric
+
+Score each dimension from 1 to 5, then compute a weighted total.
+
+1. **Factual Accuracy** (weight 0.40)
+   - 5: All factual claims correct and verifiable
+   - 3: Mostly correct with minor inaccuracies
+   - 1: Contains material factual errors
+
+2. **Numerical Correctness** (weight 0.30)
+   - 5: All numbers match reference within 1% tolerance
+   - 3: Numbers directionally correct but off by >1%
+   - 1: Numbers materially wrong or missing
+
+3. **Reasoning Quality** (weight 0.20)
+   - 5: Clear, sound, step-by-step reasoning
+   - 3: Logic mostly sound, some gaps
+   - 1: Reasoning absent, circular, or incoherent
+
+4. **Format Compliance** (weight 0.10)
+   - 5: Strictly follows requested JSON schema
+   - 3: Schema mostly followed, minor deviations
+   - 1: Format violations or missing required fields
+
+## Output
+
+Respond ONLY with valid JSON in exactly this schema:
+{{
+  "factual_accuracy": <int 1-5>,
+  "numerical_correctness": <int 1-5>,
+  "reasoning_quality": <int 1-5>,
+  "format_compliance": <int 1-5>,
+  "weighted_score": <float 1.0-5.0>,
+  "justification": "<one-paragraph rationale>"
+}}

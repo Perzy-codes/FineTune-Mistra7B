@@ -1,0 +1,62 @@
+# QLoRA Supervised Fine-Tuning Config
+# Target hardware: NVIDIA A100 80GB
+
+model:
+  base_model: "mistralai/Mistral-7B-Instruct-v0.2"
+  trust_remote_code: false
+  attn_implementation: "flash_attention_2"
+  torch_dtype: "bfloat16"
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_use_double_quant: true
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+data:
+  dataset_name: "FinGPT/fingpt-fiqa_qa"
+  max_seq_length: 2048
+  train_split: "train"
+  validation_split_ratio: 0.05
+  num_proc: 8
+
+training:
+  output_dir: "checkpoints/sft"
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.03
+  weight_decay: 0.001
+  optim: "paged_adamw_32bit"
+  max_grad_norm: 0.3
+  bf16: true
+  gradient_checkpointing: true
+  logging_steps: 25
+  eval_steps: 200
+  save_steps: 500
+  save_total_limit: 3
+  evaluation_strategy: "steps"
+  report_to: "wandb"
+  seed: 42
+
+wandb:
+  project: "fintune-mistral-sft"
+  run_name: "qlora-mistral7b-fingpt"
